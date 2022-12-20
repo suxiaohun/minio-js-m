@@ -1,6 +1,6 @@
 <html>
   <head>
-    <title>webpack library example - Transalating numbers</title>
+    <title>MinioJs</title>
   </head>
   <body>
     <div id="root">MinioJs</div>
@@ -10,7 +10,7 @@
       src="http://code.jquery.com/jquery-1.10.2.min.js"
     ></script>
     <div id="nav">
-      <p>上传文件：</p>
+      <p>Minio文件上传：</p>
       <form id="form"><input type="file" name="file" id="file" /><br /></form>
     </div>
     <script type="text/javascript">
@@ -18,8 +18,6 @@
         form.reset(); //清除浏览器记录的上次记录
         var file;
         $(form).on("change", "#file", function (e) {
-          //输出选中结果
-          var fileName = this.files[0].name;
           console.log(this.value); //文件路径
           console.log(this.files[0].name); //文件名
 
@@ -29,7 +27,16 @@
           reader.readAsArrayBuffer(f);
           reader.onload = function (e) {
             let res = e.target.result; //ArrayBuffer
-            MinioJs.putFile(res, f.name);
+            //先初始化
+            MinioJs.initMinio({
+              endPoint: "192.168.2.98",
+              port: 9002,
+              useSSL: false,
+              accessKey: "admin",
+              secretKey: "12345678",
+            });
+            //再上传
+            MinioJs.putObject(res, f.name);
             console.log("上传完成");
           };
         });
