@@ -1,0 +1,39 @@
+<html>
+  <head>
+    <title>webpack library example - Transalating numbers</title>
+  </head>
+  <body>
+    <div id="root">MinioJs</div>
+    <script type="text/javascript" src="./MinioJs.js"></script>
+    <script
+      type="text/javascript"
+      src="http://code.jquery.com/jquery-1.10.2.min.js"
+    ></script>
+    <div id="nav">
+      <p>上传文件：</p>
+      <form id="form"><input type="file" name="file" id="file" /><br /></form>
+    </div>
+    <script type="text/javascript">
+      $(function () {
+        form.reset(); //清除浏览器记录的上次记录
+        var file;
+        $(form).on("change", "#file", function (e) {
+          //输出选中结果
+          var fileName = this.files[0].name;
+          console.log(this.value); //文件路径
+          console.log(this.files[0].name); //文件名
+
+          //把文件以ArrayBuffer的形式读取后给Minio上传
+          var f = this.files[0];
+          let reader = new FileReader();
+          reader.readAsArrayBuffer(f);
+          reader.onload = function (e) {
+            let res = e.target.result; //ArrayBuffer
+            MinioJs.putFile(res, f.name);
+            console.log("上传完成");
+          };
+        });
+      });
+    </script>
+  </body>
+</html>
