@@ -4,6 +4,8 @@ export function initMinio(config) {
   if (!config) {
     throw new Error("Minio的配置不能为空");
   }
+  console.log("MinioJs.config:");
+  console.log(config);
   MinioConfig = config;
 }
 
