@@ -37,7 +37,7 @@ export default {
           secretKey: "12345678",
         });
         //再上传
-        putObject(res, f.name);
+        putObject("bucket1", res, f.name);
         console.log("上传中...");
       };
     },
@@ -86,7 +86,7 @@ export default {
               secretKey: "12345678",
             });
             //再上传
-            MinioJs.putObject(res, f.name);
+            MinioJs.putObject("bucket1", res, f.name);
             console.log("尝试上传中...");
           };
         });
@@ -146,7 +146,7 @@ export default {
           secretKey: '12345678',
         })
         //再上传
-        MinioJs.putObject(res, f.name)
+        MinioJs.putObject("bucket1", res, f.name)
         console.log('上传中...')
       }
     },

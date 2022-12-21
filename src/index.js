@@ -10,7 +10,7 @@ export function initMinio(config) {
 }
 
 //封装的上传到minio
-export function putObject(file, fileName) {
+export function putObject(bucketName, file, fileName) {
   if (!MinioConfig) {
     throw new Error("请先初始化Minio");
   }
@@ -19,14 +19,14 @@ export function putObject(file, fileName) {
   let buf = Buffer.from(file); //Buffer
   var Minio = require("minio");
   var minioClient = new Minio.Client(MinioConfig);
-  minioClient.putObject("act", fileName, buf, function (err, data) {
+  minioClient.putObject(bucketName, fileName, buf, function (err, data) {
     if (err) console.log(err);
     else console.log("Successfully uploaded data to testbucket/testobject");
   });
 }
 
 //测试用
-function putObjectTest(file, fileName) {
+function putObjectTest(bucketName, file, fileName) {
   console.log("MinioJs.putObject:");
   console.log(file);
   let buf = Buffer.from(file); //Buffer
@@ -38,7 +38,7 @@ function putObjectTest(file, fileName) {
     accessKey: "admin",
     secretKey: "12345678",
   });
-  minioClient.putObject("act", fileName, buf, function (err, data) {
+  minioClient.putObject(bucketName, fileName, buf, function (err, data) {
     if (err) console.log(err);
     else console.log("Successfully uploaded data to testbucket/testobject");
   });
