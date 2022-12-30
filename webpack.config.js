@@ -6,10 +6,10 @@ module.exports = {
   entry: "./src/index.js",
   output: {
     path: path.resolve(__dirname, "dist"),
-    filename: "MinioJs.js",
+    filename: "minio-js.js",
     libraryTarget: "umd",
     globalObject: "this",
-    library: "MinioJs",
+    library: "minio-js",
   },
   plugins: [new NodePolyfillPlugin()],
   resolve: {
