@@ -1,52 +1,54 @@
 ## MinioJS
-Minio的客户端使用必须依赖node.js, 无法在vite项目中使用, 此项目把minio的使用打包为纯js,可以在浏览器中直接调用minio的客户端
-
-## 安装
-yarn add minio-js
+Minio的官方客户端使用时必须依赖node.js, 无法在vite项目中使用, 此项目把minio的使用打包为纯js,可以在浏览器中直接调用minio的客户端
 
 ## 源码地址
 https://gitee.com/zheyiw/minio-js-m
 
-## 在vue2中使用
-以下例子在webpack构建的项目中正常使用, 在vite构建的项目中使用是依然报错, "Uncaught TypeError: Class extends value undefined is not a constructor or null", 目前还未解决, 如果要在vite项目中使用, 直接引用MinioJs.js文件(文件很大, 按需引入), 以js的方法使用, 参考index.html
+## npm包地址 
+https://www.npmjs.com/package/minio-js
+
+## 安装
+yarn add minio-js
+
+## 在vue3(vite)中使用
 ~~~
 <template>
   <div id="nav">
-    <p>MinioJs上传文件：</p>
+    <p>vite中import使用miniojs上传文件</p>
     <input ref="input" type="file" @change="handleFiles" />
   </div>
 </template>
-
-<script>
-import { initMinio, putObject } from "minio-js";
+<script lang="ts">
+import { initMinio, putObject } from 'minio-js'
 
 export default {
   methods: {
-    handleFiles(event) {
-      var f = event.target.files[0];
-      let reader = new FileReader();
-      reader.readAsArrayBuffer(f);
-      reader.onload = function(e) {
-        let res = e.target.result; //ArrayBuffer
+    handleFiles(event: any) {
+      var f = event.target.files[0]
+      let reader = new FileReader()
+      reader.readAsArrayBuffer(f)
+      reader.onload = function (e: any) {
+        let res = e.target.result //ArrayBuffer
         //先初始化
         initMinio({
-          endPoint: "192.168.2.98",
+          endPoint: '192.168.2.98',
           port: 9002,
           useSSL: false,
-          accessKey: "admin",
-          secretKey: "12345678",
-        });
+          accessKey: 'admin',
+          secretKey: '12345678',
+        })
         //再上传
-        putObject("bucket1", res, f.name);
-        console.log("上传中...");
-      };
+        putObject("act", res, f.name)
+        console.log('上传完成')
+      }
     },
   },
-};
+}
 </script>
 ~~~
 
 ## 在html中使用
+以js的方法使用, 直接引用MinioJs.js文件(文件很大, 按需引入)
 ~~~
 <html>
   <head>
@@ -96,7 +98,7 @@ export default {
 </html>
 ~~~
 
-## 在vite项目中使用
+## 在Vue项目中以直接引入MinioJs.js的方式使用
 把MinioJs.js放在public目录下面,在index.html中引入
 ~~~
 <!DOCTYPE html>

@@ -1,8 +1,8 @@
 {
   "name": "minio-js",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "minioclient",
-  "main": "src/index.js",
+  "main": "main/MinioJs.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build": "webpack"
