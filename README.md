@@ -38,8 +38,12 @@ export default {
           secretKey: '12345678',
         })
         //再上传
-        putObject("act", res, f.name)
-        console.log('上传完成')
+        putObject('act', res, f.name, function (err, data) {
+          if (err) console.log(err)
+          else {
+             console.log('上传完成')
+          }
+        })
       }
     },
   },
@@ -88,8 +92,12 @@ export default {
               secretKey: "12345678",
             });
             //再上传
-            MinioJs.putObject("bucket1", res, f.name);
-            console.log("尝试上传中...");
+            MinioJs.putObject("bucket1", res, f.name, function (err, data) {
+              if (err) console.log(err)
+              else {
+                console.log('上传完成')
+              }
+            });
           };
         });
       });
@@ -148,11 +156,20 @@ export default {
           secretKey: '12345678',
         })
         //再上传
-        MinioJs.putObject("bucket1", res, f.name)
-        console.log('上传中...')
+        MinioJs.putObject("bucket1", res, f.name, function (err, data) {
+          if (err) console.log(err)
+          else {
+            console.log('上传完成')
+          }
+        });
       }
     },
   },
 }
 </script>
 ~~~
+
+## 待办
+配置ts定义: .d.ts
+其他上传方式说明: 直接使用minio对象
+研究上传进度回调
