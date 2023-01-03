@@ -51,6 +51,20 @@ export default {
 </script>
 ~~~
 
+## 使用说明
+- 在控制端可以设置bucket为public, 就可以拼接出资源的永久访问连接: http://ip:port/bucketname/filename
+- 文件名一定要重命名好, 上传了相同的文件名会覆盖之前的文件
+
+## 直接使用Minio
+如果上面封装的方法不满足, 可以直接使用Minio
+~~~
+import { Minio } from 'minio-js'
+
+var minioClient = new Minio.Client(MinioConfig);
+......
+~~~  
+
+
 ## 在html中使用
 以js的方法使用, 直接引用MinioJs.js文件(文件很大, 按需引入)
 ~~~
@@ -170,6 +184,4 @@ export default {
 ~~~
 
 ## 待办
-配置ts定义: .d.ts
-其他上传方式说明: 直接使用minio对象
 研究上传进度回调
