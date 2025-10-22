@@ -11,7 +11,7 @@ export function initMinio(config) {
 }
 
 //封装的上传到minio
-export function putObject(bucketName, file, fileName, callback) {
+export function putObject(bucketName, file, fileName, metadata, callback) {
   if (!MinioConfig) {
     throw new Error("请先初始化Minio");
   }
@@ -23,6 +23,7 @@ export function putObject(bucketName, file, fileName, callback) {
     bucketName,
     fileName,
     buf,
+    metadata,
     callback
     // function (err, data) {
     //   if (err) console.log(err);
